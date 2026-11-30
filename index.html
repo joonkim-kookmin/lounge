@@ -58,6 +58,21 @@ h2{font-family:var(--serif);font-size:22px;line-height:1.35}
 .zoom span{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px}
 .note{font-size:13px;color:var(--sub);margin-top:10px}
 .map-bottom{border-top:1px solid var(--line)}
+.route-btn{width:100%;margin-top:12px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r);border:1.5px solid var(--blue);background:var(--blue-l);color:var(--blue-d);font:inherit;text-align:left;cursor:pointer}
+.route-btn .ri{font-size:22px}
+.route-btn .rt{display:flex;flex-direction:column;flex:1}
+.route-btn .rt b{font-size:16px}
+.route-btn .ra{font-size:22px;color:var(--blue)}
+
+/* 약도 이미지 뷰어 */
+.viewer{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:rgba(6,15,32,.92)}
+.viewer.open{display:flex}
+.viewer-top{display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));color:#fff}
+.viewer-top h3{flex:1;font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.35}
+.viewer-top a{font-size:12.5px;color:#C9D3E4;white-space:nowrap}
+.viewer-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 12px 24px}
+.viewer-body picture{display:block}
+.viewer-body img{width:100%;max-width:720px;margin:0 auto;border-radius:10px;background:#fff}
 
 /* Videos */
 .videos{display:grid;gap:12px}
@@ -157,10 +172,11 @@ footer b{color:var(--ink)}
     <div class="sec-head"><span class="num">02</span><h2>논술, 막혀도<br>지각 걱정 없는 안심길</h2></div>
     <p class="lead">당일 교통 상황에 맞춰 세 가지 길 가운데 하나를 골라 오세요.</p>
     <div class="videos" id="videos"></div>
-    <div class="legend">
-      <div><span class="dot" style="background:var(--blue)"></span>파란색 안내 = 수험생 이동 동선</div>
-      <div><span class="dot" style="background:var(--pink)"></span>핑크색 안내 = 학부모 이동 동선</div>
-    </div>
+    <button type="button" class="route-btn" id="routeBtn">
+      <span class="ri">🗺️</span>
+      <span class="rt"><b>약도 자세히 보기</b></span>
+      <span class="ra">›</span>
+    </button>
   </section>
 
   <!-- 3. 고사장 배치도 -->
@@ -178,6 +194,10 @@ footer b{color:var(--ink)}
   <section id="lounge">
     <div class="sec-head"><span class="num">04</span><h2>학부모 대기실</h2></div>
     <p class="lead">캠퍼스 안에서는 <b style="color:var(--pink)">핑크색</b> 현수막과 스티커를 따라오세요.</p>
+    <div class="legend" style="margin:0 0 12px">
+      <div><span class="dot" style="background:var(--blue)"></span>파란색 안내 = 수험생 이동 동선</div>
+      <div><span class="dot" style="background:var(--pink)"></span>핑크색 안내 = 학부모 이동 동선</div>
+    </div>
     <div class="card">
       <div class="pad">
         <dl class="info">
@@ -242,6 +262,18 @@ footer b{color:var(--ink)}
   <a class="chip" href="#lounge"><i>☕</i>대기실</a>
   <a class="chip event" id="chip-event" href="#event"><i>🎁</i>이벤트</a>
 </div></nav>
+
+<!-- 약도 이미지 뷰어 -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+  <div class="viewer-top">
+    <h3 id="viewerTitle">국민대학교까지 가장 빠르게 도착하는 방법</h3>
+    <a href="route.png" target="_blank" rel="noopener">원본 크게 ↗</a>
+    <button type="button" class="close" id="viewerClose" aria-label="닫기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="viewer-body" id="viewerBody"><picture><source id="viewerWebp" type="image/webp"><img id="viewerImg" alt="국민대학교까지 가장 빠르게 도착하는 방법 약도"></picture></div>
+</div>
 
 <!-- 영상 플레이어 -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -377,6 +409,21 @@ if (new URLSearchParams(location.search).get("go") === "event"){
   else $("event").scrollIntoView();
 }
 setInterval(render, 1000);
+
+// 약도 자세히 보기: 누를 때만 이미지를 불러와 전체 화면으로 보여 줌 (WebP 우선, PNG 대체)
+function openViewer(){
+  const img = $("viewerImg");
+  if (!img.getAttribute("src")){ $("viewerWebp").srcset = "route.webp"; img.src = "route.png"; }
+  $("viewer").classList.add("open"); $("viewerBody").scrollTop = 0;
+  document.body.style.overflow = "hidden"; $("viewerClose").focus();
+}
+function closeViewer(){
+  $("viewer").classList.remove("open"); document.body.style.overflow = ""; $("routeBtn").focus();
+}
+$("routeBtn").addEventListener("click", openViewer);
+$("viewerClose").addEventListener("click", closeViewer);
+$("viewer").addEventListener("click", e => { if (e.target.id === "viewer" || e.target.id === "viewerBody") closeViewer(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("viewer").classList.contains("open")) closeViewer(); });
 </script>
 </body>
 </html>
