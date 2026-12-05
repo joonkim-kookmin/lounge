@@ -64,6 +64,14 @@ h2{font-family:var(--serif);font-size:22px;line-height:1.35}
 .route-btn .rt b{font-size:16px}
 .route-btn .ra{font-size:22px;color:var(--blue)}
 a.route-btn{text-decoration:none}
+.entry{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}
+.entry-h{font-weight:700;font-size:15px;margin-bottom:6px}
+.entry-row{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.entry-tag{flex:0 0 auto;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.entry-tag.am{background:var(--blue-l);color:var(--blue)}
+.entry-tag.pm{background:#FFF1DC;color:#B26A00}
+.entry-row b{font-family:var(--serif);font-size:22px;color:var(--ink);line-height:1}
+.entry-s{font-size:14px;color:var(--sub)}
 a.route-btn .ra{font-size:18px}
 
 /* 약도 이미지 뷰어 */
@@ -189,6 +197,11 @@ footer b{color:var(--ink)}
         <picture><source srcset="gosa.webp" type="image/webp"><img src="gosa.png" alt="2027학년도 국민대학교 논술전형 고사장 배치도"></picture>
         <span>눌러서 크게 보기</span>
       </a>
+    </div>
+    <div class="entry">
+      <div class="entry-h">⏰ 고사장 입실 시간</div>
+      <div class="entry-row"><span class="entry-tag am">오전 고사</span><b>07:50</b><span class="entry-s">부터 입실</span></div>
+      <div class="entry-row"><span class="entry-tag pm">오후 고사</span><b>13:50</b><span class="entry-s">부터 입실</span></div>
     </div>
     <a class="route-btn" href="https://trs01.uwayapply.com/038JK6BKA6N800000001ON" target="_blank" rel="noopener">
       <span class="ri">🎫</span>
