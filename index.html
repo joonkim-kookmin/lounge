@@ -135,6 +135,11 @@ a.route-btn .ra{font-size:18px}
 footer{padding:30px 18px 30px}
 .caution{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;background:#FFF6E0;border:1px solid #F2D58A;font-size:14px;color:#5A4A1E}
 .caution b{color:#B7791F;font-size:14px}
+.caution ul{list-style:none;margin-top:2px}
+.caution li{position:relative;padding-left:12px;line-height:1.6}
+.caution li+li{margin-top:4px}
+.caution li::before{content:"·";position:absolute;left:2px;font-weight:700}
+.caution strong{color:#3E3210}
 
 /* 영상 플레이어 모달 (대학 미리 보기와 같은 방식) */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,15,32,.86)}
@@ -310,7 +315,12 @@ footer b{color:var(--ink)}
 </div>
 
 <footer class="wrap">
-  <div class="caution"><b>⚠ 유의 사항</b><span>안내 내용은 현장 사정에 따라 바뀔 수 있습니다.</span></div>
+  <div class="caution"><b>⚠ 유의 사항</b>
+    <ul>
+      <li>이벤트 경품은 <strong>종합복지관 1층 학생식당 기념품 배부처</strong>에서 <strong>고사 당일에만</strong> 받으실 수 있습니다.</li>
+      <li>안내 내용은 현장 사정에 따라 바뀔 수 있습니다.</li>
+    </ul>
+  </div>
 </footer>
 
 <script>
